@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portfólio — Gustavo Alessandro Batista Sobral</title>
+  <style>
+    :root{--blue:#0b5ed7;--dark:#0b0b0b;--light:#ffffff}
+    body{font-family:Arial, sans-serif;background:linear-gradient(180deg,var(--light),#f3f8ff);color:var(--dark);margin:0;padding:32px}
+    .card{max-width:900px;margin:20px auto;background:var(--light);border-radius:12px;box-shadow:0 8px 30px rgba(11,94,215,0.08);padding:28px}
+    header{display:flex;align-items:center;gap:20px}
+    .avatar{width:120px;height:120px;border-radius:12px;background:linear-gradient(135deg,var(--blue),#66a3ff);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px}
+    h1{margin:0;font-size:26px;color:var(--blue)}
+    .meta{color:#334155;margin-top:6px}
+    .skills{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+    .skill{background:#eef6ff;border:1px solid rgba(11,94,215,0.08);padding:8px 12px;border-radius:999px;color:var(--blue);font-weight:600}
+    section{margin-top:20px}
+    pre.code-block{background:#001028;color:var(--light);padding:16px;border-radius:8px;overflow:auto}
+    /* simple token classes para destacar em azul e preto */
+    .tok-blue{color:var(--blue);font-weight:700}
+    .tok-black{color:#0b0b0b}
+    .small-note{color:#6b7280;font-size:13px;margin-top:8px}
+    footer{margin-top:20px;color:#475569;font-size:13px}
+    .hint{background:#f0f7ff;border-left:4px solid var(--blue);padding:8px 12px;border-radius:6px;margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <div class="avatar">G A</div>
+      <div>
+        <h1>Gustavo Alessandro Batista Sobral</h1>
+        <div class="meta">Idade: 16 anos • Estudante / Desenvolvedor iniciante</div>
+        <div class="skills" aria-label="Habilidades">
+          <div class="skill">Python</div>
+          <div class="skill">CSS (Cascading Style Sheets)</div>
+          <div class="skill">Java</div>
+        </div>
+      </div>
+    </header>
+
+    <section>
+      <h2>Sobre mim</h2>
+      <p>Olá — meu nome é Gustavo. Tenho 16 anos e gosto de programar. Trabalho com pequenos projetos em Python, crio estilos com CSS e já estudei Java.</p>
+    </section>
+
+    <section>
+      <h2>Exemplo de código Python (estilizado em azul e preto)</h2>
+      <p class="small-note">O bloco abaixo é um exemplo simples que imprime uma animação de texto (demo). As cores do código foram estilizadas para destacar palavras-chave em azul e o restante em preto.</p>
+      <pre class="code-block"><code>
+<span class="tok-blue">import</span> <span class="tok-black">time</span>
+
+<span class="tok-blue">def</span> <span class="tok-black">spinner()</span>:
+    <span class="tok-black">frames</span> = <span class="tok-black">['|', '/', '-', '\\']</span>
+    <span class="tok-blue">for</span> <span class="tok-black">i</span> <span class="tok-blue">in</span> <span class="tok-black">range</span>(8):
+        <span class="tok-black">print</span>(frames[i % <span class="tok-black">len</span>(frames)], end=<span class="tok-black">"\r"</span>)
+        <span class="tok-black">time.sleep</span>(0.2)
+
+<span class="tok-blue">if</span> <span class="tok_black">__name__</span> == <span class="tok-black">"__main__"</span>:
+    <span class="tok-black">print</span>(<span class="tok-black">"Iniciando animação — Gustavo"</span>)
+    <span class="tok-black">spinner</span>()
+      </code></pre>
+    </section>
+
+    <section>
+      <h2>Animação 3D estilo Minecraft — exemplo em Python</h2>
+      <p class="small-note">Abaixo há um exemplo de script Python que usa a engine <strong>Ursina</strong> (uma engine 3D em Python, fácil para iniciantes) para criar um bloco que lembra o estilo "Minecraft" e que gira — ponto de partida para uma animação 3D. Para rodar: instale <code>pip install ursina</code> e execute o script.</p>
+
+      <pre class="code-block"><code>
+<span class="tok-blue">from</span> <span class="tok-black">ursina</span> <span class="tok-blue">import</span> *
+
+app = Ursina()
+
+block = Entity(model='cube', texture='white_cube', scale=1.5, position=(0,0,0))
+
+<span class="tok-blue">def</span> <span class="tok-black">update()</span>:
+    block.rotation_y += 60 * time.dt  # gira o bloco
+
+camera.position = (0,2,-6)
+
+app.run()
+      </code></pre>
+
+      <div class="hint">Nota: Ursina é uma biblioteca Python que facilita criar cenas 3D — o visual final depende de recursos (texturas, iluminação). Se quiser, posso estender este exemplo para criar múltiplos blocos em grade ("voxel") e câmera estilo Minecraft.</div>
+    </section>
+
+    <footer>
+      <div>Contato: — (adicione seu e-mail ou link do GitHub aqui)</div>
+      <div class="small-not
